@@ -1,0 +1,376 @@
+{
+	"info": {
+		"_postman_id": "23566951-68e3-4286-9e49-29cc23e190dc",
+		"name": "Task-Posts-Api",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "26152350"
+	},
+	"item": [
+		{
+			"name": "general",
+			"item": [
+				{
+					"name": "all_post",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{url}}/all/posts",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"all",
+								"posts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "show_post",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/show/{slug}/post",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"show",
+								"{slug}",
+								"post"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "all_category",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{url}}/all/categories",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"all",
+								"categories"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "category_posts",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/category/{slug}/posts",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"category",
+								"{slug}",
+								"posts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "seach_post",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/search/posts?search=Accusantium qui perferendis.",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"search",
+								"posts"
+							],
+							"query": [
+								{
+									"key": "search",
+									"value": "Accusantium qui perferendis."
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "auth Copy",
+			"item": [
+				{
+					"name": "login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "phone",
+									"value": "01121377721",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "1234512345",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}/user/login",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"user",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get_user",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "1|FippclQpnfjScdTEwjO3C9ajA0Ey6xTOh7EmkOYTc36b7654",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "email",
+									"value": "dschmitt@example.net",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "password",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}/user",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"user"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "logout",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIxIiwianRpIjoiYzkwZmRiYmQzMGYyMWE0Njk0NjMwMjFhZGQ1MDdkYWE5YTFlZmY2NTE2N2ZmZTEzOTYxNjRhZWMyNzBlNmI3Y2Y5MDgyMjY3ZGIyYzc5YjciLCJpYXQiOjE3NTQ3NTY0MTQuMjk4MDI2LCJuYmYiOjE3NTQ3NTY0MTQuMjk4MDI5LCJleHAiOjE3ODYyOTI0MTQuMjQ4MzYxLCJzdWIiOiIxMSIsInNjb3BlcyI6W119.Me9ZOKo4bFLgDbWvIYHgsHTphfzCOslqamSyR8tc4BgsUN9ZMyn3h0Zw_Knc0lCQrB8eHDeOXxJ6TpKIofAImrGi39Am1qMfLZxrHIWXhS-XXnyOemoO2RHghfeyRwk1fIJlOB08pi_7IcXUWqcSJ59FQLRdyiFHEFV3YPM37WhwKfFghAw7xjSEETsNzJpgw881fo1K-UkRpO-2sB6yN3P26aTldtL3032aIjVZa_fn1kQMsaBup7pRaGUAVI-Th-vC-ROxKKRst2oW0pwjkkl34lbi9BvmGrgK8-zCJ1rK-ImJxs9bBAzYIsz5CTbfZovqE7KuMBs9MwTB0MvwXUqy8Jmwr4Z6Vob9HFSjCRDWnvUZP3aRuBwudyUvl7XdZ2tjYN9VqiY_Hi15HK_ILATVjXFMBc0Nz_0f6nITgWfH0QskeNxyKx6UyIUxWYqKV9vgp-FI2xRDyCs9tNdG2jft-3BFzEfcArwxCVNY1ubsLZI6Bs93lz5ZvyIhHoiVkAP8aV6j2WIUa0aOHubot4-2AfywohRpJ40ioXS23cGJ--3E8bDEQMAAbU_U5xb93AamN6RTRyGQnhtcWCfVZeVD4mzpWi6TYyVul6Jm9SGoi8a3Eah04jZDlxUf8Cbt2_5jBdZBw1_8H0SkMvRDqGHBF3k346huMdjPn0RQOY8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{url}}/user/logout",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"user",
+								"logout"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "register",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "multipart/form-data",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "mostafa",
+									"type": "text"
+								},
+								{
+									"key": "username",
+									"value": "mostafa760",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "mostafahatem@gmail.com",
+									"type": "text"
+								},
+								{
+									"key": "phone",
+									"value": "01121377721",
+									"type": "text"
+								},
+								{
+									"key": "country",
+									"value": "egypt",
+									"type": "text"
+								},
+								{
+									"key": "city",
+									"value": "cairo",
+									"type": "text"
+								},
+								{
+									"key": "street",
+									"value": "abbasia",
+									"type": "text"
+								},
+								{
+									"key": "gender",
+									"value": "0",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/D:/laragon/www/news-site/public/frontend/img/user/1752418197_mostafa760.jpg"
+								},
+								{
+									"key": "password",
+									"value": "1234512345",
+									"type": "text"
+								},
+								{
+									"key": "password_confirmation",
+									"value": "1234512345",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}/user/register",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"user",
+								"register"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "url",
+			"value": "http://task-posts.test/api",
+			"type": "string"
+		}
+	]
+}
